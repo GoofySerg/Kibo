@@ -1,0 +1,22 @@
+# Supabase local/CLI config. project_id must match the linked project ref
+# (Project Settings → General → Reference ID).
+project_id = "egigjbfxaigtrahelytk"
+
+# ── Edge Function auth ─────────────────────────────────────────────────────────
+# Stripe posts here with its own signature (verified in code), not a Supabase JWT.
+[functions.stripe-webhook]
+verify_jwt = false
+
+# Loaded directly by the user's browser after Checkout, so it cannot carry a JWT.
+[functions.billing-return]
+verify_jwt = false
+
+# These require a signed-in user; keep gateway JWT verification on (the default).
+[functions.create-checkout-session]
+verify_jwt = true
+
+[functions.create-portal-session]
+verify_jwt = true
+
+[functions.openai-proxy]
+verify_jwt = true

@@ -1,0 +1,35 @@
+{
+  "name": "kibo-desktop",
+  "version": "0.3.0",
+  "description": "Kibo, a small 3D AI companion that lives on the desktop.",
+  "main": "dist-electron/main.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.electron.json && vite build",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "check": "npm run typecheck",
+    "test:classify": "tsc -p tsconfig.electron.json && node scripts/assert-reply-classification.cjs",
+    "verify:smoke": "electron ."
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.17.10",
+    "@supabase/supabase-js": "^2.107.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.171.0",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^31.7.7",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

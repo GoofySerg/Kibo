@@ -1,0 +1,35 @@
+node_modules/
+dist-electron/
+dist-renderer/
+artifacts/
+.*-runtime/
+__pycache__/
+*.pyc
+
+# Portable Node runtime (105 MB) — users install Node 20+ instead. See README.
+tools/
+
+# Local Claude Code config (machine-specific paths)
+.claude/settings.local.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Supabase CLI local state
+supabase/.temp/
+
+# Secrets — never commit. Keep only the *.example templates.
+.env
+.env.functions
+.env.local
+.env.*.local
